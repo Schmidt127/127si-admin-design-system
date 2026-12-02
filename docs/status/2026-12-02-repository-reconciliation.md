@@ -59,12 +59,30 @@ files in this repository. It ships as a Git-pinned npm package; "deployment" mea
 
 ## Production-owner action
 
-- Decide the fate of the stranded v1.10.0 background-picture work (re-open against `main` or drop it and
-  update `FORM-IMAGES.md`).
+- Decide the fate of the stranded v1.10.0 background-picture work (re-open against `main`, or drop it).
+  `FORM-IMAGES.md` now describes `main` as it is and marks this as pending (see Follow-up fixes).
 - Approve deletion of stale remote branches (20 unmerged by name; 2 hold the v1.10.0 code, keep those
   until the decision above).
 - `CONSUMER_UPGRADE_TOKEN` / `CONSUMER_UPGRADE_LIVE` for live upgrade PRs (not inspected).
 - TST palette sign-off (ADR 0001 open item); hosted catalogue needs repository admin.
+
+## Follow-up fixes (2026-12-02)
+
+Later the same day, on branch `docs/stale-doc-fixes-2026-12-02`, the stale secondary docs this audit found
+were corrected (Markdown only):
+
+- `docs/FORM-IMAGES.md`: now says `RegistrationShell` on `main` (v1.9.1) takes only the header picture
+  (`formHeroSrc`) and has no background slot; the unmerged v1.10.0 `formBackgroundSrc` work (PR #39) is
+  marked pending an owner decision. The 2026-11-11 platform status is kept as history, with a 2026-12-02
+  status for Challenge and Referee read from their `origin/main`.
+- `baseline/README.md`: new dated "Consumer pins, 2026-12-02" table read from each sibling's `origin/main`
+  after `git fetch` (not just local checkouts). Result: the 7 adopters other than Shared Data pin
+  `a7e6b6b` (1.9.1) on their remotes; Shared Data pins `cf48b9d` (1.3.3); Ranking and TST have no
+  dependency. The 2026-11-11 reading notes are kept as history; generated `INVENTORY.md` was not edited.
+- `README.md` Layout: lists all 17 component folders (plus internal `_shared/`), matching `components/`,
+  `index.ts` and the catalogue.
+
+Still open: whether consumers' deployed builds run 1.9.1 (remotes now confirmed, deployments not).
 
 ## Needs deployment / migration / integration / browser verification
 
