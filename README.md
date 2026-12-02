@@ -26,7 +26,14 @@ components/
     admin-shell.css      its styles, brand tokens only
     RULES.md             what it is for, when to use it, what may and may not vary (binding)
     admin-shell.test.tsx render and accessibility check
-  admin-button/ admin-card/ admin-page-header/ admin-status-badge/ admin-table/
+  admin-button/ admin-card/ admin-field/ admin-notice/ admin-page-header/ admin-pager/
+  admin-status-badge/ admin-table/ admin-toolbar/
+                         admin surface (with admin-shell above: 10 folders)
+  top-nav/ footer/ hero-carousel/ data-table/
+                         public site: header, footer (with BackToTop), hero, public table
+  registration-shell/ registration-step/ registration-summary/
+                         full-page forms (see docs/FORM-IMAGES.md for the pictures)
+  _shared/               internal helper (cx.ts), not a component
 catalogue/             the page that shows everything in every theme
 dist/                  built output, committed (what consumers install)
 ```
