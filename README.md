@@ -83,7 +83,12 @@ from orange to blue (`variant="accent"` is the orange one); status and table col
 Sources are TypeScript. `npm run build` compiles them to `dist/` (ES modules and `.d.ts`), bundles the CSS and
 renders the catalogue. `dist/` is committed and CI fails if it is stale, so consumers install ready-to-run
 files with no build step. There are no runtime dependencies and no install scripts; do not add a `prepare`
-script. No lockfile is committed here (consumers pin by SHA; dev dependencies are for local checks only).
+script. No lockfile is committed here: `.gitignore` excludes `package-lock.json` and `pnpm-lock.yaml`, and CI
+runs a fresh `npm install` (consumers pin by SHA; dev dependencies are for local checks only). A local
+`package-lock.json` may exist in your checkout; it is untracked.
+
+Current build and verification status: [`docs/BUILD-STATUS.md`](docs/BUILD-STATUS.md). Latest reconciliation:
+[`docs/status/2026-12-02-repository-reconciliation.md`](docs/status/2026-12-02-repository-reconciliation.md).
 
 ## Working in this repository
 
