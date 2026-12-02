@@ -11,6 +11,24 @@ program, not to the shared design system:
 Logos, stamps, patterns and fonts are the same everywhere and live in this package (`brand/assets/`).
 Form pictures are content: they stay in the platform that shows them.
 
+## What the package supports today (checked 2026-12-02 against `main`, v1.9.1)
+
+| Slot | `RegistrationShell` prop on `main` | Shown by the package |
+| --- | --- | --- |
+| Header | `formHeroSrc` (with `formHeroAlt`, and `ImageComponent` for `next/image`) | Yes, at the top right of the masthead |
+| Background | None | No. The shell paints a plain deep-blue backdrop (`.si-reg-atmosphere`); it does not show a photo |
+
+So a platform can hand the shell its `header` picture, but the shell has no way to show the `background`
+picture. The folder convention below still covers both files, so nothing moves when a background slot ships.
+
+**Pending owner decision: the v1.10.0 background slot.** A `formBackgroundSrc` prop ("v1.10.0", commit
+`8768665`, PR [#39](https://github.com/Schmidt127/127si-admin-design-system/pull/39)) was written but never
+reached `main`: PR #39 merged into the stacked branch `docs/changelog-and-releasing`, not `master`. The code
+exists only on `origin/docs/changelog-and-releasing` (`34c350a`) and `origin/feat/form-shell-background`.
+The owner decides whether to re-open it against `main` as v1.10.0 or drop it. Until then, do not pass
+`formBackgroundSrc`; it is not part of the released package. See
+[`BUILD-STATUS.md`](BUILD-STATUS.md) item 14.
+
 ## The one path, in every platform
 
 ```
@@ -58,5 +76,18 @@ that is saved but not on that list is not shown.
 | Referee | Still on `public/registration/intensity-v2/`; moves to `public/forms/` in its own PR |
 | Others | No full-page forms on the shared look yet; they get `public/forms/` when their forms move to it |
 
-When the shared form shell ships in this package it takes these two pictures as props, so the paths above
-do not change.
+The 2026-11-11 table above is kept as history. The shared form shell has since shipped
+(`RegistrationShell`, v1.4.0), but it takes only the header picture as a prop (see "What the package
+supports today"). The paths above do not change either way.
+
+## Status, 2026-12-02
+
+Read from each platform's `origin/main` after `git fetch`; deployed sites were not checked.
+
+| Platform | State |
+| --- | --- |
+| Challenge | `public/forms/default/background.png` and `header.png`; also still has `public/registration/intensity-v2/` files |
+| Referee | Uses `public/forms/` (`default/background.webp`, `jr-ref`, `mentor`, `team` headers) and passes `formHeroSrc="/forms/<program>/header.webp"` to `RegistrationShell`; `public/registration/intensity-v2/` still exists |
+| Others | Not re-checked |
+
+How each platform shows its `background` picture today (outside the package) was not checked.
