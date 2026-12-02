@@ -11,6 +11,31 @@ node scripts/inventory.mjs --root .. --ref origin/main --out baseline
 The script only runs read-only git commands against the ref, so it is safe to run next to checkouts that have
 other work in progress.
 
+## Consumer pins, 2026-12-02
+
+The "Design system pin" column in `INVENTORY.md` is the 2026-11-11 baseline and is generated, so it is not
+edited here. Current pins, read on 2026-12-02 from each sibling repository's `origin/main` after
+`git fetch` (`package.json`; `web/package.json` for the marketing hub). This is what is on GitHub, not what is
+deployed.
+
+| Consumer | `origin/main` commit | Pin (prefix) | Version at pin | Behind 1.9.1 |
+| --- | --- | --- | --- | --- |
+| bracket | `e5dc831` | `a7e6b6b` | 1.9.1 | current |
+| challenge | `dd4564ce` | `a7e6b6b` | 1.9.1 | current |
+| communication | `8f2f4af` | `a7e6b6b` | 1.9.1 | current |
+| content | `d7e92de` | `a7e6b6b` | 1.9.1 | current |
+| curriculum | `404d08e` | `a7e6b6b` | 1.9.1 | current |
+| fairfield-basketball-club (`web/`) | `5627314` | `a7e6b6b` | 1.9.1 | current |
+| referee | `72d3d60` | `a7e6b6b` | 1.9.1 | current |
+| shared-data | `b114215` | `cf48b9d` | 1.3.3 | 22 commits |
+| ranking | `1fc577d` | *(no dependency)* | - | not adopted |
+| tst | `fc767cf` | *(no dependency)* | - | not adopted |
+
+Every pin is a full 40-character SHA (`github:Schmidt127/127si-admin-design-system#<sha>`); none pins a branch.
+Version at pin is from `git show <sha>:package.json` in this repository; distance is
+`git rev-list --count <sha>..a7e6b6b`. Unlike the 2026-11-11 run, Bracket fetched normally and the marketing
+hub is now cloned next to the other repositories. The notes below are kept as history of the 2026-11-11 run.
+
 ## Reading notes for the 2026-11-11 run
 
 - Seven repositories were fetched on 2026-11-11 before the run. **Bracket was not fetched**: the agent account
